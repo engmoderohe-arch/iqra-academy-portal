@@ -1,0 +1,12 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# cron — scheduled backup + retention for the Iqra Academy portal (Linux).
+#
+#   crontab -e   and add the two lines below (adjust /opt/iqra/app and DB path).
+#
+# Backup runs at 03:00 daily; retention keeps the newest 14. Both are safe to run
+# while the server is up (the backup uses SQLite's VACUUM INTO).
+# ─────────────────────────────────────────────────────────────────────────────
+
+# m  h  dom mon dow   command
+0    3  *   *   *     cd /opt/iqra/app && DATA_DIR=/var/lib/iqra /usr/bin/env node scripts/backup.mjs >> /var/log/iqra-backup.log 2>&1
+10   3  *   *   *     cd /opt/iqra/app && DATA_DIR=/var/lib/iqra /usr/bin/env node scripts/prune-backups.mjs --keep 14 >> /var/log/iqra-backup.log 2>&1

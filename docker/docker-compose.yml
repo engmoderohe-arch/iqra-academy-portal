@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# IQRA Academy portal — single-service production stack
+#
+#   cd app
+#   cp .env.example .env          # then edit SESSION_SECRET / ADMIN_SITE_TOKEN
+#   docker compose -f docker/docker-compose.yml up -d --build
+#   docker compose -f docker/docker-compose.yml logs -f iqra   # shows the admin link
+#
+# Paths are relative to THIS file (app/docker/), so:
+#   env_file  ../.env      = app/.env
+#   volume    ../data      = app/data   (persistent SQLite DB + uploads)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  iqra:
+    build:
+      # Build context is the app/ directory (the parent of this file).
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: iqra-academy-portal:1.0.0
+    container_name: iqra-portal
+    restart: unless-stopped
+
+    # Production requires a configured private environment file.
+    env_file:
+      - path: ../.env
+        required: true
+
+    # Pin the in-container port so the mapping below is deterministic.
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+
+    # Host 3000 → container 3000. Change the left side (e.g. "8080:3000") to
+    # expose a different host port; put a reverse proxy in front for HTTPS.
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    # Persistent data: SQLite database (app/data/iqra.db) + uploads.
+    volumes:
+      - ../data:/app/data
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/version').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3

@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Build-context exclusions for the IQRA Academy image.
+#
+# Paths are relative to the BUILD CONTEXT root (app/). Docker reads the ignore
+# file from the context root (`app/.dockerignore`) or from a sibling of the
+# Dockerfile named `Dockerfile.dockerignore`. To activate the rules below:
+#     cp docker/.dockerignore docker/Dockerfile.dockerignore
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Dependencies (installed inside the image with `npm ci --omit=dev`)
+node_modules
+**/node_modules
+
+# Local data & databases — NEVER bake the DB into the image
+data
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+uploads
+backups
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tests & tooling not needed at runtime
+tests
+coverage
+.playwright
+
+# Docs, recovered evidence and VCS noise
+docs
+recovery
+deploy
+.git
+.gitignore
+.gitattributes
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+*.swp
+npm-debug.log*
+*.log
+.dockerignore
+Dockerfile.dockerignore

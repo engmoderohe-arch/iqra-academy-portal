@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Caddyfile — automatic-HTTPS reverse proxy for the Iqra Academy portal.
+#
+# Caddy obtains and renews TLS certificates automatically. Replace the domain and
+# the email. Run:  caddy run --config /etc/caddy/Caddyfile
+# The Node app binds 127.0.0.1:3000; set TRUST_PROXY=1 and FORCE_HTTPS=1 in .env.
+# ─────────────────────────────────────────────────────────────────────────────
+
+iqra.example.com {
+	encode zstd gzip
+
+	# Reverse-proxy everything to the Node app.
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+
+	# Long-lived static assets.
+	@static {
+		not path /api/* /files/*
+		path *.css *.js *.woff *.woff2 *.png *.jpg *.jpeg *.svg *.ico
+	}
+	header @static Cache-Control "public, max-age=604800"
+
+	# Block accidental exposure of the database or dotfiles.
+	@private path *.db *.db-wal *.db-shm *.sqlite
+	respond @private 403
+
+	# Security headers.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Access logging is intentionally disabled: URLs may contain bearer links.
+	# Use the application’s redacted structured request logs.
+}
+
+# Email for ACME registration:
+#   global options block (optional):
+#   { email admin@example.com }

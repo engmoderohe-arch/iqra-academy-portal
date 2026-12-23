@@ -1,0 +1,72 @@
+{
+  "fetchedFrom": "https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap",
+  "count": 11,
+  "files": [
+    {
+      "remote": "https://fonts.gstatic.com/s/amiri/v30/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2",
+      "local": "amiri-v30-J7acnpd8CGxBHp2VkaY6zp5yGw.woff2",
+      "bytes": 99968,
+      "sha256": "c775d9f8c3a7cf0d0c2bb5246dd699e8c09bf6f8758e1be0b98939331b18bcce"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/amiri/v30/J7acnpd8CGxBHp2VkaYxzp5yGw.woff2",
+      "local": "amiri-v30-J7acnpd8CGxBHp2VkaYxzp5yGw.woff2",
+      "bytes": 10860,
+      "sha256": "caca5182eb8536799ec861cbf33c14ed6f5213f3abcd99fffd61adadbc9c66d0"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/amiri/v30/J7acnpd8CGxBHp2VkaY_zp4.woff2",
+      "local": "amiri-v30-J7acnpd8CGxBHp2VkaY_zp4.woff2",
+      "bytes": 20300,
+      "sha256": "f53eb332acb23ec7e09e2487909c56cf841d649c970084d6a74d82aa9534f737"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzSBC45I.woff2",
+      "local": "tajawal-v12-Iura6YBj_oCad4k1nzSBC45I.woff2",
+      "bytes": 8932,
+      "sha256": "6c9081fd00db08800850fa7d214593aa94992be5159e97557aa60197252cb95a"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzGBCw.woff2",
+      "local": "tajawal-v12-Iura6YBj_oCad4k1nzGBCw.woff2",
+      "bytes": 10256,
+      "sha256": "b081f7bf790678b56a2c0502651d6873cbabc09e78fe40655df15f918b1e369b"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l8KiHrRpiYlJ.woff2",
+      "local": "tajawal-v12-Iurf6YBj_oCad4k1l8KiHrRpiYlJ.woff2",
+      "bytes": 8940,
+      "sha256": "4255019c1cd986f7cda7869df69baf72730d61304ae14baba4acfeb13085da54"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l8KiHrFpiQ.woff2",
+      "local": "tajawal-v12-Iurf6YBj_oCad4k1l8KiHrFpiQ.woff2",
+      "bytes": 9900,
+      "sha256": "9986de5db80ec050300f1cea25d651a5779ae62b91a39b5667ac23d0c7668cbb"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2",
+      "local": "tajawal-v12-Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2",
+      "bytes": 9024,
+      "sha256": "fa5e72326681abee3a4952be582e1c2c2abb27932ef262610c078ce89541f919"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrFpiQ.woff2",
+      "local": "tajawal-v12-Iurf6YBj_oCad4k1l4qkHrFpiQ.woff2",
+      "bytes": 9996,
+      "sha256": "de8f431c146ab1feb612cb7ced0842ae5c4e2f12067d13db0badeca73977200b"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2",
+      "local": "tajawal-v12-Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2",
+      "bytes": 9448,
+      "sha256": "5fa525682b4805d95c59943bc4405b993dc9e028fd93cb96f4b50911f3b428b7"
+    },
+    {
+      "remote": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l5anHrFpiQ.woff2",
+      "local": "tajawal-v12-Iurf6YBj_oCad4k1l5anHrFpiQ.woff2",
+      "bytes": 10584,
+      "sha256": "00241262004f96088a827ad4c5d423dbbc0648224e1cd990e5e5ff8e912157c9"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd job — run the Iqra Academy portal on macOS with automatic restart.
+
+  Install (per-user, no sudo):
+    sed "s#__APP_DIR__#$PWD/app#g" deploy/com.iqra.portal.plist > ~/Library/LaunchAgents/com.iqra.portal.plist
+    launchctl load  ~/Library/LaunchAgents/com.iqra.portal.plist
+    launchctl start com.iqra.portal
+    launchctl list  | grep iqra           # status / PID
+
+  Stop + unload:
+    launchctl unload ~/Library/LaunchAgents/com.iqra.portal.plist
+
+  KeepAlive=true  → launchd restarts the process if it ever exits (crash/reboot).
+  The wrapper loads app/.env so no secret is embedded in this file.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.iqra.portal</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>cd "__APP_DIR__" &amp;&amp; if [ -f .env ]; then set -a; . ./.env; set +a; fi; exec node server/index.js</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__APP_DIR__</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>3</integer>
+  <key>StandardOutPath</key>
+  <string>__APP_DIR__/data/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__APP_DIR__/data/launchd.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>NODE_ENV</key>
+    <string>production</string>
+    <key>LOG_JSON</key>
+    <string>1</string>
+  </dict>
+</dict>
+</plist>

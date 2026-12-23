@@ -1,0 +1,64 @@
+{
+  "version": 3,
+  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "templateId": "male",
+  "labelAr": "قالب الطلاب (ألوان مخصصة للذكور)",
+  "origin": "same authorised design plate and geometry as the female template; only the accent colour differs. The male accent colour is a PROPOSED value pending the owner's approval of the academy's approved male palette.",
+  "referenceCertificate": "crt_1797159435156_632736d2.png",
+  "base": {
+    "width": 3200,
+    "height": 2262
+  },
+  "plate": "plate.png",
+  "font": {
+    "family": "Amiri",
+    "weight": 700,
+    "source": "app/public/fonts (vendored, SIL OFL)"
+  },
+  "textAnchor": "SVG text-anchor:middle + dominant-baseline:middle (anchors are exact and font-size independent)",
+  "fields": {
+    "genderSentence": {
+      "x": 1375,
+      "y": 995.5,
+      "fontSize": 115,
+      "color": "#2D3237",
+      "maxWidth": 2300
+    },
+    "name": {
+      "x": 1363,
+      "y": 1232.5,
+      "fontSize": 140,
+      "color": "#1C3F6E",
+      "maxWidth": 2300
+    },
+    "achievement": {
+      "x": 1373,
+      "y": 1409.5,
+      "fontSize": 75,
+      "color": "#2D3237",
+      "maxWidth": 2300
+    },
+    "teacherLabel": {
+      "x": 507,
+      "y": 1900.5,
+      "fontSize": 54,
+      "color": "#1C3F6E",
+      "maxWidth": 900
+    },
+    "teacherName": {
+      "x": 506,
+      "y": 2002,
+      "fontSize": 66,
+      "color": "#000000",
+      "maxWidth": 900
+    }
+  },
+  "renderedFields": {
+    "genderSentence": "تبارك أكاديمية اقرأ التعليمية للطالب  (derived from the student's gender)",
+    "name": "student name",
+    "achievement": "achievement text supplied by the admin (verbatim)",
+    "teacherLabel": "المعلم",
+    "teacherName": "teacher name"
+  },
+  "note": "The authentic artwork has no date field; the issue date is preserved in metadata (meta_json.date), never redrawn."
+}

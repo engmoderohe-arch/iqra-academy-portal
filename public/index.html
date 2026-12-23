@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بوابة الدوام والحصص — أكاديمية اقرأ التعليمية</title>
+  <meta name="description" content="بوابة متابعة الدوام وحصص الطلاب الخاصة بكادر أكاديمية اقرأ التعليمية — تسجيل يومي سريع وتصدير كشوفات PDF مدقّقة." />
+  <meta property="og:title" content="بوابة الدوام والحصص — أكاديمية اقرأ التعليمية" />
+  <meta property="og:description" content="البوابة الخاصة لتسجيل حصص الطلاب ومتابعة الدوام اليومي في أكاديمية اقرأ التعليمية." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0D4A3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link id="iq-icon" rel="icon" type="image/png" href="/icon-teacher-192.png" />
+  <link id="iq-apple" rel="apple-touch-icon" href="/icon-teacher-512.png" />
+  <link id="iq-manifest" rel="manifest" href="/api/manifest?mode=teacher" />
+  <script>
+    (function(){
+      var q = new URLSearchParams(location.search);
+      var isAdm = !!q.get("admin");
+      document.title = isAdm ? "إدارة اقرأ" : "أكاديمية اقرأ";
+      var ic192 = isAdm ? "/icon-admin-192.png" : "/icon-teacher-192.png";
+      var ic512 = isAdm ? "/icon-admin-512.png" : "/icon-teacher-512.png";
+      var mf = "/api/manifest?mode=" + (isAdm ? "admin" : "teacher") + "&start=" + encodeURIComponent(location.pathname + location.search);
+      var a = document.getElementById("iq-icon"); if (a) a.href = ic192;
+      var b = document.getElementById("iq-apple"); if (b) b.href = ic512;
+      var c = document.getElementById("iq-manifest"); if (c) c.href = mf;
+    })();
+  </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=179" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <main class="loading-screen" aria-live="polite">
+      <div class="logo-ring lg">
+        <img src="/logo-clean.png" alt="شعار أكاديمية اقرأ التعليمية" width="76" height="76" />
+      </div>
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loading-text">جارٍ تحميل بوابة الدوام والحصص…</p>
+    </main>
+  </div>
+
+  <!-- Official Printable A4 Statement Container -->
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/app.js?v=179" defer></script>
+</body>
+</html>

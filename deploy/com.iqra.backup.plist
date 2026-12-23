@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd job — scheduled backup + retention for the Iqra Academy portal on macOS.
+
+  Runs every day at 03:00: creates a consistent backup (VACUUM INTO) and then
+  applies retention (keep the newest 14, delete older).
+
+  Install:
+    sed "s#__APP_DIR__#$PWD/app#g" deploy/com.iqra.backup.plist > ~/Library/LaunchAgents/com.iqra.backup.plist
+    launchctl load ~/Library/LaunchAgents/com.iqra.backup.plist
+  Run immediately:
+    launchctl start com.iqra.backup
+
+  On Linux, use the equivalent cron entry in deploy/backup.cron instead.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.iqra.backup</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>cd "__APP_DIR__" &amp;&amp; if [ -f .env ]; then set -a; . ./.env; set +a; fi; node scripts/backup.mjs &amp;&amp; node scripts/prune-backups.mjs --keep "${BACKUP_KEEP:-14}"</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__APP_DIR__</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>3</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__APP_DIR__/data/backup.log</string>
+  <key>StandardErrorPath</key>
+  <string>__APP_DIR__/data/backup.err.log</string>
+</dict>
+</plist>

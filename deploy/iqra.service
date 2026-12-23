@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# systemd unit — Iqra Academy portal (production host, Linux).
+#
+#   sudo cp deploy/iqra.service /etc/systemd/system/iqra.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now iqra
+#   sudo systemctl status iqra          # restart behaviour + logs
+#   journalctl -u iqra -f               # follow structured logs
+#
+# Assumes the app lives in /opt/iqra/app and an .env file sits beside it with
+# SESSION_SECRET, ADMIN_SITE_TOKEN, NODE_ENV=production, DATA_DIR=/var/lib/iqra.
+# The app writes a JSON log line per request when NODE_ENV=production.
+# ─────────────────────────────────────────────────────────────────────────────
+[Unit]
+Description=Iqra Academy portal (attendance & sessions)
+Documentation=file:///opt/iqra/app/deploy/hostinger.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iqra
+Group=iqra
+UMask=0077
+WorkingDirectory=/opt/iqra/app
+# Node >= 22.5 is required for the built-in node:sqlite module.
+ExecStart=/usr/bin/env node server/index.js
+EnvironmentFile=/opt/iqra/app/.env
+Environment=NODE_ENV=production
+Environment=LOG_JSON=1
+Environment=DATA_DIR=/var/lib/iqra
+Restart=always
+RestartSec=3
+# Graceful shutdown: the app checkpoints the SQLite WAL on SIGTERM.
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# ── Hardening ────────────────────────────────────────────────────────────────
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/iqra
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
